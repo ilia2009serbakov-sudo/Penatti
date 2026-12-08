@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penatti — семейный клуб в Тобольске</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --dark: #263d32;
+    --green: #526e56;
+    --sage: #a9b69b;
+    --cream: #f5f0e5;
+    --paper: #fffdf8;
+    --orange: #d78c5c;
+    --muted: #898b7d;
+    --line: #e7e1d5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1280px, calc(100% - 72px));
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    height: 94px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    width: 47px;
+    height: 47px;
+    background: var(--dark);
+    color: #e8d9ae;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    border-radius: 50%;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.brand-caption {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 3px;
+    font-weight: 700;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #747b6c;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+}
+
+.header-phone {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.header-phone small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 3px;
+}
+
+.header-button {
+    padding: 13px 18px;
+    background: var(--dark);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 4px;
+    transition: .25s;
+}
+
+.header-button:hover {
+    background: var(--orange);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 640px;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    align-items: center;
+    gap: 45px;
+    padding: 55px 0 65px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 29px;
+    height: 1px;
+    background: var(--orange);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 5.5vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    font-weight: 600;
+    margin: 27px 0 22px;
+}
+
+h1 span {
+    display: inline;
+}
+
+h1 .highlight {
+    color: var(--orange);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 470px;
+    color: #777d70;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 26px;
+}
+
+.hero-description strong {
+    color: var(--dark);
+    font-weight: 800;
+}
+
+.age-list {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 29px;
+}
+
+.age-item {
+    padding: 0 17px;
+    border-left: 1px solid #d9d2c3;
+}
+
+.age-item:first-child {
+    padding-left: 0;
+    border: 0;
+}
+
+.age-item strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.age-item span {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 17px 22px;
+    background: var(--dark);
+    color: white;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.primary-button:hover {
+    background: var(--orange);
+    transform: translateY(-2px);
+}
+
+.primary-button span {
+    font-size: 17px;
+}
+
+.secondary-link {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--green);
+    border-bottom: 1px solid #b9c1ae;
+    padding-bottom: 5px;
+}
+
+/* VISUAL */
+
+.hero-visual {
+    height: 500px;
+    position: relative;
+}
+
+.photo-frame {
+    position: absolute;
+    inset: 12px 30px 12px 45px;
+    overflow: hidden;
+    border-radius: 48% 48% 5px 5px;
+    background:
+        linear-gradient(180deg, #7d927b 0%, #a8b39a 48%, #e0c6a2 100%);
+}
+
+.photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 30%, #f6e8cb55, transparent 40%),
+        linear-gradient(0deg, #273c2c66, transparent 55%);
+    z-index: 1;
+}
+
+.room-window {
+    position: absolute;
+    width: 240px;
+    height: 265px;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 9px solid #f4e9d4;
+    border-bottom: 0;
+    border-radius: 120px 120px 0 0;
+    background: linear-gradient(180deg, #d6dfd0, #f2d9ad);
+    box-shadow: inset 0 0 0 2px #c5b99f;
+}
+
+.window-cross {
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    background: #f4e9d4;
+    left: 50%;
+}
+
+.window-cross::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    background: #f4e9d4;
+    top: 48%;
+    left: 0;
+}
+
+.sun {
+    position: absolute;
+    top: 70px;
+    right: 40px;
+    width: 62px;
+    height: 62px;
+    background: #f6dba3;
+    border-radius: 50%;
+    box-shadow: 0 0 55px #f6dba366;
+}
+
+.shelf {
+    position: absolute;
+    width: 310px;
+    height: 16px;
+    background: #76563e;
+    top: 235px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    z-index: 2;
+}
+
+.shelf::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 65px;
+    background: #76563e;
+    left: 20px;
+    top: 10px;
+    box-shadow: 260px 0 #76563e;
+}
+
+.book {
+    position: absolute;
+    bottom: 15px;
+    width: 22px;
+    height: 54px;
+    border-radius: 3px 3px 0 0;
+}
+
+.book.one {
+    left: 65px;
+    background: #c97f5b;
+}
+
+.book.two {
+    left: 90px;
+    height: 65px;
+    background: #e7d2a3;
+}
+
+.book.three {
+    left: 115px;
+    height: 46px;
+    background: #829477;
+}
+
+.plant {
+    position: absolute;
+    bottom: 15px;
+    right: 35px;
+    width: 45px;
+    height: 60px;
+    z-index: 3;
+}
+
+.plant::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 8px;
+    width: 30px;
+    height: 30px;
+    background: #d28d68;
+    border-radius: 3px 3px 10px 10px;
+}
+
+.plant::after {
+    content: "♣";
+    position: absolute;
+    top: -25px;
+    left: 5px;
+    font-size: 53px;
+    color: #6b8869;
+}
+
+.table {
+    position: absolute;
+    z-index: 2;
+    width: 380px;
+    height: 125px;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c79d72;
+    border-radius: 50% 50% 5px 5px;
+    box-shadow: 0 -7px 0 #e1bc8d;
+}
+
+.table::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 115px;
+    background: #936c4e;
+    bottom: -100px;
+    left: 50%;
+}
+
+.table-decoration {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 105px;
+    transform: translateX(-50%);
+    width: 125px;
+    height: 40px;
+    background: #f0dfc0;
+    border-radius: 50%;
+}
+
+.table-decoration::before {
+    content: "✿";
+    position: absolute;
+    left: 45px;
+    top: -18px;
+    font-size: 34px;
+    color: #b87958;
+}
+
+.photo-caption {
+    position: absolute;
+    z-index: 3;
+    bottom: 34px;
+    left: 30px;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.photo-caption small {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: 10px;
+    color: #f1e7d4;
+}
+
+.visual-stamp {
+    position: absolute;
+    z-index: 4;
+    top: 20px;
+    right: 0;
+    width: 112px;
+    height: 112px;
+    background: var(--paper);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotate(9deg);
+    box-shadow: 0 8px 25px #293e3020;
+}
+
+.visual-stamp strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--orange);
+}
+
+.visual-stamp span {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--green);
+    text-transform: uppercase;
+}
+
+.coffee-note {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 120px;
+    background: var(--paper);
+    padding: 13px 16px;
+    box-shadow: 0 10px 30px #263d321c;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transform: rotate(-4deg);
+}
+
+.coffee-icon {
+    width: 35px;
+    height: 35px;
+    background: #f2e5d5;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.coffee-note strong {
+    display: block;
+    font-size: 10px;
+}
+
+.coffee-note small {
+    display: block;
+    font-size: 8px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.visual-bottom {
+    position: absolute;
+    bottom: 0;
+    right: 30px;
+    background: var(--green);
+    color: white;
+    padding: 12px 17px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    z-index: 4;
+}
+
+/* BENEFITS STRIP */
+
+.benefits {
+    background: var(--dark);
+    color: #fffdf8;
+    padding: 26px 0;
+}
+
+.benefits-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-right: 20px;
+    border-right: 1px solid #ffffff24;
+}
+
+.benefit:last-child {
+    border: 0;
+}
+
+.benefit-icon {
+    font-size: 22px;
+    color: #e7c89a;
+}
+
+.benefit strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.benefit small {
+    display: block;
+    font-size: 9px;
+    color: #b8c2b5;
+    margin-top: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    nav {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .hero-visual {
+        height: 420px;
+    }
+
+    .benefits-inner {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .benefit:nth-child(2) {
+        border: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    header {
+        height: 78px;
+    }
+
+    .brand-mark {
+        width: 39px;
+        height: 39px;
+        font-size: 25px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    .header-phone {
+        font-size: 11px;
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 40px 0 35px;
+        gap: 30px;
+    }
+
+    .hero-content {
+        order: 1;
+    }
+
+    .hero-visual {
+        order: 0;
+        height: 350px;
+        margin: 0 -7px;
+    }
+
+    .photo-frame {
+        inset: 8px 25px 8px 35px;
+    }
+
+    .room-window {
+        width: 190px;
+        height: 220px;
+    }
+
+    .shelf {
+        width: 240px;
+        top: 205px;
+    }
+
+    .table {
+        width: 280px;
+        height: 100px;
+    }
+
+    .table-decoration {
+        bottom: 80px;
+    }
+
+    .photo-caption {
+        font-size: 21px;
+        left: 22px;
+        bottom: 25px;
+    }
+
+    .visual-stamp {
+        width: 85px;
+        height: 85px;
+        right: 0;
+    }
+
+    .visual-stamp strong {
+        font-size: 24px;
+    }
+
+    .coffee-note {
+        top: 80px;
+        left: -5px;
+        padding: 9px 11px;
+    }
+
+    .coffee-icon {
+        width: 29px;
+        height: 29px;
+    }
+
+    h1 {
+        font-size: 53px;
+        margin: 19px 0;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .age-item {
+        padding: 0 13px;
+    }
+
+    .age-item strong {
+        font-size: 21px;
+    }
+
+    .primary-button {
+        padding: 16px 18px;
+    }
+
+    .benefits {
+        padding: 23px 0;
+    }
+
+    .benefits-inner {
+        gap: 18px 10px;
+    }
+
+    .benefit {
+        padding-right: 8px;
+        gap: 8px;
+    }
+
+    .benefit strong {
+        font-size: 10px;
+    }
+
+    .benefit small {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 390px) {
+    .header-phone {
+        font-size: 10px;
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-visual {
+        height: 315px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <a href="#" class="brand">
+        <div class="brand-mark">P</div>
+        <div>
+            <div class="brand-name">Penatti</div>
+            <div class="brand-caption">Клуб радостной семьи</div>
+        </div>
+    </a>
+
+    <nav>
+        <a href="#studios">Студии</a>
+        <a href="#about">О клубе</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-right">
+        <a class="header-phone" href="tel:+79123858730">
+            +7 (912) 385-87-30
+            <small>Связаться с нами</small>
+        </a>
+        <a class="header-button" href="https://vk.ru/penati72" target="_blank">
+            Написать нам ↗
+        </a>
+    </div>
+</header>
+
+
+<main class="hero" id="about">
+
+    <section class="hero-content">
+
+        <div class="eyebrow">
+            Семейный клуб · Тобольск
+        </div>
+
+        <h1>
+            Пространство<br>
+            для <span class="highlight">счастливого</span><br>
+            детства.
+        </h1>
+
+        <p class="hero-description">
+            <strong>Penatti</strong> — больше, чем детский центр.
+            Это уютное пространство, где дети открывают свои таланты,
+            учатся новому и растут в атмосфере заботы.
+            А родители могут отдохнуть за чашкой ароматного кофе
+            в нашей семейной кофейне.
+        </p>
+
+        <div class="age-list">
+            <div class="age-item">
+                <strong>1–3,5</strong>
+                <span>Раннее развитие</span>
+            </div>
+            <div class="age-item">
+                <strong>4–7</strong>
+                <span>Дошкольники</span>
+            </div>
+            <div class="age-item">
+                <strong>7–12</strong>
+                <span>Школьники</span>
+            </div>
+        </div>
+
+        <div class="hero-actions">
+            <a class="primary-button"
+               href="https://vk.ru/penati72"
+               target="_blank">
+                Выбрать занятие
+                <span>↗</span>
+            </a>
+
+            <a class="secondary-link" href="tel:+79123858730">
+                Позвонить нам
+            </a>
+        </div>
+
+    </section>
+
+
+    <section class="hero-visual">
+
+        <div class="photo-frame">
+
+            <div class="sun"></div>
+
+            <div class="room-window">
+                <div class="window-cross"></div>
+            </div>
+
+            <div class="shelf">
+                <div class="book one"></div>
+                <div class="book two"></div>
+                <div class="book three"></div>
+                <div class="plant"></div>
+            </div>
+
+            <div class="table"></div>
+            <div class="table-decoration"></div>
+
+            <div class="photo-caption">
+                Здесь уютно<br>всем поколениям
+                <small>ДЕТИ · РОДИТЕЛИ · СЕМЬЯ</small>
+            </div>
+
+        </div>
+
+        <div class="visual-stamp">
+            <strong>♡</strong>
+            <span>Радость<br>быть вместе</span>
+        </div>
+
+        <div class="coffee-note">
+            <div class="coffee-icon">☕</div>
+            <div>
+                <strong>Семейная кофейня</strong>
+                <small>Кофе для родителей и с собой</small>
+            </div>
+        </div>
+
+        <div class="visual-bottom">
+            С ЗАБОТОЙ О КАЖДОМ
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+
+<section class="benefits" id="benefits">
+    <div class="container">
+        <div class="benefits-inner">
+
+            <div class="benefit">
+                <div class="benefit-icon">✿</div>
+                <div>
+                    <strong>Комплексное развитие</strong>
+                    <small>От первых шагов до школы</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">⌂</div>
+                <div>
+                    <strong>Семейная атмосфера</strong>
+                    <small>Комфортно детям и взрослым</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">☕</div>
+                <div>
+                    <strong>Кофейня внутри</strong>
+                    <small>Время для себя, пока дети заняты</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">✧</div>
+                <div>
+                    <strong>Образовательная лицензия</strong>
+                    <small>Возможность получить налоговый вычет</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section id="studios" style="padding: 70px 0; background: #fffdf8;">
+    <div class="container">
+        <div style="font-size:10px;letter-spacing:2px;color:#8b967f;font-weight:800;text-transform:uppercase;margin-bottom:15px;">
+            Направления клуба
+        </div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,48px);font-weight:600;margin-bottom:25px;">
+            У каждого — свой путь<br>к новым открытиям
+        </h2>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+
+            <div style="padding:22px;background:#f1eee3;border-radius:5px;">
+                <div style="font-size:25px;margin-bottom:13px;">🌱</div>
+                <strong>Раннее развитие</strong>
+                <p style="font-size:11px;color:#898b7d;margin-top:7px;">Для малышей от 1 года</p>
+            </div>
+
+            <div style="padding:22px;background:#f3e8dc;border-radius:5px;">
+                <div style="font-size:25px;margin-bottom:13px;">📚</div>
+                <strong>Подготовка к школе</strong>
+                <p style="font-size:11px;color:#898b7d;margin-top:7px;">Интеллект и готовность к обучению</p>
+            </div>
+
+            <div style="padding:22px;background:#e9eee4;border-radius:5px;">
+                <div style="font-size:25px;margin-bottom:13px;">💃</div>
+                <strong>Хореография</strong>
+                <p style="font-size:11px;color:#898b7d;margin-top:7px;">Движение и творчество</p>
+            </div>
+
+            <div style="padding:22px;background:#eee9f0;border-radius:5px;">
+                <div style="font-size:25px;margin-bottom:13px;">🎨</div>
+                <strong>Арт-студия</strong>
+                <p style="font-size:11px;color:#898b7d;margin-top:7px;">Развитие фантазии и воображения</p>
+            </div>
+
+            <div style="padding:22px;background:#f1eee3;border-radius:5px;">
+                <div style="font-size:25px;margin-bottom:13px;">🗣️</div>
+                <strong>Логопед и психолог</strong>
+                <p style="font-size:11px;color:#898b7d;margin-top:7px;">Поддержка и индивидуальный подход</p>
+            </div>
+
+            <div style="padding:22px;background:#f3e8dc;border-radius:5px;">
+                <div style="font-size:25px;margin-bottom:13px;">🌍</div>
+                <strong>Разговорный английский</strong>
+                <p style="font-size:11px;color:#898b7d;margin-top:7px;">Изучение языка с интересом</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<footer id="contacts" style="background:#263d32;color:#fffdf8;padding:35px 0;">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;">
+        <div>
+            <div style="font-family:'Playfair Display',serif;font-size:25px;">Penatti</div>
+            <div style="font-size:10px;color:#bdc7b9;margin-top:5px;">Клуб радостной семьи · Тобольск</div>
+        </div>
+
+        <div style="font-size:11px;color:#d4ddce;">
+            ул. Ремезова, 3/4 · Сквер П. П. Ершова
+        </div>
+
+        <a href="tel:+79123858730" style="font-size:15px;font-weight:800;">
+            +7 (912) 385-87-30
+        </a>
+
+        <a href="https://vk.ru/penati72" target="_blank"
+           style="padding:13px 18px;background:#e0c49a;color:#263d32;font-size:10px;font-weight:800;border-radius:4px;">
+            Мы ВКонтакте ↗
+        </a>
+    </div>
+</footer>
+
+</body>
+</html>
